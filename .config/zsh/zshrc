@@ -1,0 +1,51 @@
+#
+#       Title:      zshrc
+#       Brief:      Configuração do zsh para o Termux
+#       Path:       ~/.config/zsh/zshrc
+#       Author:     John Kennedy a.k.a. jKyon
+#       Created:    2026-03-06
+#       Updated:    2026-03-07
+#       Notes:      Arquivo principal do zsh modularizado
+#
+
+# set -x  # Debugging tool
+
+# Define o diretório onde os módulos estão localizados
+ZSHRC_D="$HOME/.config/zsh/zshrc.d"
+# Define o caminho para o diretório de funções para manter o código limpo.
+ZSH_FUNCTIONS_D="$ZSHRC_D/functions"
+
+
+# Carrega todos os arquivos *.zsh no diretório de módulos
+[ -r "$ZSHRC_D/themes/theme.zsh" ] && source "$ZSHRC_D/themes/theme.zsh"
+
+# Detecta a distribuição e carrega o módulo correspondente
+[ -r "$ZSHRC_D/plugins/plugins.zsh" ] && source "$ZSHRC_D/plugins/plugins.zsh"
+
+# Adicione aqui qualquer configuração que você prefira manter no arquivo principal
+[ -r "$ZSHRC_D/environment/environment.zsh" ] && source "$ZSHRC_D/environment/environment.zsh"
+
+# Carrega o módulo de histórico
+[ -r "$ZSHRC_D/history/history.zsh" ] && source "$ZSHRC_D/history/history.zsh"
+
+# Carrega o módulo de keybinds
+[ -r "$ZSHRC_D/keybinds/keybinds.zsh" ] && source "$ZSHRC_D/keybinds/keybinds.zsh"
+
+# Carrega o módulo de ssh-agent
+[ -r "$ZSHRC_D/ssh-agent/ssh-agent.zsh" ] && source "$ZSHRC_D/ssh-agent/ssh-agent.zsh"
+
+# Carrega a lista de aliases
+[ -r "$ZSHRC_D/aliases/aliases.zsh" ] && source "$ZSHRC_D/aliases/aliases.zsh"
+
+# Carrega o módulo de tmux
+[ -r "$ZSHRC_D/tmux/tmux.zsh" ] && source "$ZSHRC_D/tmux/tmux.zsh"
+
+
+# Verifica se o diretório de funções realmente existe.
+if [ -d "$ZSH_FUNCTIONS_D" ]; then
+    # Se existir, faz um loop por cada arquivo .zsh dentro dele.
+    for module in "$ZSH_FUNCTIONS_D"/*.zsh; do
+        # Carrega (source) cada módulo encontrado.
+        [ -r "$module" ] && source "$module"
+    done
+fi
